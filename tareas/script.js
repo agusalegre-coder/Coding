@@ -34,7 +34,8 @@ function mostrarTareas() {
     li.addEventListener("click", () => {
     tarea.hecha = !tarea.hecha;
     mostrarTareas();
-});
+
+    });
 
     listaTareas.appendChild(li);
     });
