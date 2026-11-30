@@ -7,6 +7,11 @@ botonAgregar.addEventListener("click", agregarTarea);
 
 const listaTareas = document.getElementById("lista-tareas");
 
+entrada.addEventListener("keydown", (evento) => {
+    if (evento.key === "Enter") {
+        agregarTarea();
+    }
+});
 
 function agregarTarea () {
 
@@ -31,11 +36,19 @@ function mostrarTareas() {
             li.classList.add("hecha");
         }
 
-    li.addEventListener("click", () => {
+    li.addEventListener("click",  () => {
     tarea.hecha = !tarea.hecha;
     mostrarTareas();
 
     });
+const btnBorrar = document.createElement("button");
+btnBorrar.textContent = "Borrar Tarea";
+btnBorrar.addEventListener("click", (evento) => {
+    evento.stopPropagation();
+    tareas = tareas.filter((t) => t !== tarea);
+    mostrarTareas();
+});
+li.appendChild(btnBorrar);
 
     listaTareas.appendChild(li);
     });
