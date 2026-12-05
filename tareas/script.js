@@ -1,4 +1,4 @@
-let tareas = [];
+let tareas = JSON.parse(localStorage.getItem("tareas")) || [];
 
 const entrada = document.getElementById("input-tarea");
 
@@ -23,7 +23,7 @@ function agregarTarea() {
     entrada.value = "";
 
     mostrarTareas();
-
+    guardarTareas();
 }
 
 function mostrarTareas() {
@@ -39,14 +39,16 @@ function mostrarTareas() {
         li.addEventListener("click", () => {
             tarea.hecha = !tarea.hecha;
             mostrarTareas();
+            guardarTareas();
 
         });
         const btnBorrar = document.createElement("button");
         btnBorrar.textContent = "Borrar Tarea";
         btnBorrar.addEventListener("click", (evento) => {
-            evento.stopPropagation();F
+            evento.stopPropagation();
             tareas = tareas.filter((t) => t !== tarea);
             mostrarTareas();
+            guardarTareas();
         });
         li.appendChild(btnBorrar);
 
@@ -54,7 +56,13 @@ function mostrarTareas() {
     });
 }
 
+function guardarTareas(){
 
+localStorage.setItem("tareas", JSON.stringify(tareas));
+
+}
+
+mostrarTareas();
 
 
 
